@@ -1,0 +1,29 @@
+// Minimal custom gamedata overrides copied into addons/sourcemod/gamedata/custom/.
+// TF2VR maintains vanilla TF2 Linux x64 vtables and symbols; only upstream compiler /
+// Valve source-sdk-2013 sync deltas belong here:
+//   1. CanPlayerBeTeleported: GCC 14 (SteamRT Sniper) emits the unsplit symbol rather than
+//      a .part.0 clone (already fixed in AlliedModders live gamedata, needed offline for SM 1.12.0.7260).
+//   2. IsHolidayActive: Valve's Dec 15 2026 source-sdk-2013 commit (f7095e388) added
+//      CGameRules::GetNetPropDataMap() at slot 41, moving IsHolidayActive from 140 -> 141.
+// Remove this file once stock SM ships both updates.
+"Games"
+{
+	"tf"
+	{
+		"Signatures"
+		{
+			"CanPlayerBeTeleported"
+			{
+				"library"	"server"
+				"linux64"	"@_ZN17CObjectTeleporter21PlayerCanBeTeleportedEP9CTFPlayer"
+			}
+		}
+		"Offsets"
+		{
+			"IsHolidayActive"
+			{
+				"linux64"	"141"
+			}
+		}
+	}
+}

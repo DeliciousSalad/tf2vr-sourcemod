@@ -1,0 +1,18 @@
+diff --git a/core/sourcemod.cpp b/core/sourcemod.cpp
+index 0032e04a..f1dd729f 100644
+--- a/core/sourcemod.cpp
++++ b/core/sourcemod.cpp
+@@ -190,6 +190,13 @@ bool SourceModBase::InitializeSourceMod(char *error, size_t maxlength, bool late
+ 		}
+ 	}
+ 
++	/* TF2VR: game logic is TF2's, so gamedata, the TF2 extension and plugins must see "tf".
++	 * File paths come from g_BaseDir, which keeps the real tfvr directory. */
++	if (strcmp(m_ModDir, "tfvr") == 0)
++	{
++		ke::SafeStrcpy(m_ModDir, sizeof(m_ModDir), "tf");
++	}
++
+ 	const char *basepath = icvar->GetCommandLineValue("sm_basepath");
+ 	/* Set a custom base path if there is one. */
+ 	if (basepath != NULL && basepath[0] != '\0')

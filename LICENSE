@@ -1,0 +1,13 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+The build scripts, custom gamedata overrides, and patches in this repository are
+distributed under the GNU General Public License, Version 3 (GPLv3), matching
+SourceMod's license. See https://www.gnu.org/licenses/gpl-3.0.txt for the full
+license text.
+
+Third-party components built and packaged by this repository remain under their
+respective licenses:
+  - SourceMod: GNU General Public License v3 (https://github.com/alliedmodders/sourcemod)
+  - Metamod:Source: zlib/libpng License (https://github.com/alliedmodders/metamod-source)
+  - HL2SDK / Source SDK: Valve Source SDK License (https://github.com/alliedmodders/hl2sdk)

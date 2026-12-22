@@ -1,0 +1,18 @@
+diff --git a/public/tier1/KeyValues.h b/public/tier1/KeyValues.h
+index c9f17e9e5..7d2a1b4c3 100644
+--- a/public/tier1/KeyValues.h
++++ b/public/tier1/KeyValues.h
+@@ -335,8 +335,11 @@ private:
+ 	char	   m_iDataType;
+ 	char	   m_bHasEscapeSequences; // true, if while parsing this KeyValue, Escape Sequences are used (default false)
+ 	char	   m_bEvaluateConditionals; // true, if while parsing this KeyValue, conditionals blocks are evaluated (default true)
+-	char	   m_bIsUsingLocalStringTable; // true if this node uses a per-instance growable string table
+-	char	   m_bOwnsLocalStringTable; // true if this node owns and must delete the per-instance string table
++	// TF2VR runs on the Source SDK Base 2013 (244310) engine, which packs these two flags
++	// into a 1-byte bitfield at offset 35 rather than two separate char bytes.
++	unsigned char m_bIsUsingLocalStringTable : 1; // true if this node uses a per-instance growable string table
++	unsigned char m_bOwnsLocalStringTable : 1; // true if this node owns and must delete the per-instance string table
++	unsigned char m_unused : 6;
+ 
+ 	KeyValues *m_pPeer;	// pointer to next key in list
+ 	KeyValues *m_pSub;	// pointer to Start of a new sub key list

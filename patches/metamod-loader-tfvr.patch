@@ -1,0 +1,13 @@
+diff --git a/loader/loader.cpp b/loader/loader.cpp
+index 5a299df..9a39962 100644
+--- a/loader/loader.cpp
++++ b/loader/loader.cpp
+@@ -419,7 +419,7 @@ mm_DetermineBackend(QueryValveInterface engineFactory, QueryValveInterface serve
+ 					{
+ 						return MMBackend_CSS;
+ 					}
+-					else if (strcmp(game_name, "tf") == 0
++					else if (strcmp(game_name, "tf") == 0 || strcmp(game_name, "tfvr") == 0
+ 						|| (addr = mm_FindPattern(lib, "DT_TFPlayerResource", sizeof("DT_TFPlayerResource") - 1)))
+ 					{
+ 						return MMBackend_TF2;
