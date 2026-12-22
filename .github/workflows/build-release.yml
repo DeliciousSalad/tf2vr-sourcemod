@@ -29,6 +29,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Build TF2VR Metamod:Source + SourceMod bundle
+        shell: bash
         run: |
           args=(--in-container)
           if [[ "${{ inputs.disable_autoupdate }}" == "true" ]]; then
